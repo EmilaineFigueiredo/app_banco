@@ -57,7 +57,7 @@ export default function AdicionarProduto({ isOpen, onClose, onSuccess }) {
             <label htmlFor="numero" className="block text-sm font-medium text-gray-700 mb-2">
               Número
             </label>
-            <input type="number" step="0.01" id="preco" name="preco" value={formData.preco} onChange={handleChange} required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="number" step="0.01" id="numero" name="numero" value={formData.numero} onChange={handleChange} required className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
 
           <div className="flex space-x-3 pt-4">
