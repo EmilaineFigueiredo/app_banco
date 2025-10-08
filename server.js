@@ -36,12 +36,12 @@ function guardarNaBD(produtos) {
 // ===== ROTAS DA API REST =====
 
 // GET /api/produtos - Carregar todos os produtos
-app.get('/api/produtos', (req, res) => {
+app.get('/api/cards', (req, res) => {
   res.json(lerDaBD());  // Retorna todos os produtos em formato JSON
 });
 
 // GET /api/produtos/:id - Carregar um produto específico por ID
-app.get('/api/produtos/:id', (req, res) => {
+app.get('/api/card/:id', (req, res) => {
   const produtos = lerDaBD();                               // Carrega todos os produtos
   const produto = produtos.find(p => p.id === parseInt(req.params.id)); // Procura produto pelo ID
   if (!produto) return res.status(404).json({ erro: 'Produto não encontrado' }); // Se não encontrar, retorna erro 404
@@ -49,15 +49,15 @@ app.get('/api/produtos/:id', (req, res) => {
 });
 
 // POST /api/produtos - Criar novo produto
-app.post('/api/produtos', (req, res) => {
+app.post('/api/cards', (req, res) => {
   const produtos = lerDaBD();                        // Carrega produtos existentes
-  const { nome, preco } = req.body;        // Extrai dados do body da requisição
+  const { nome, numero } = req.body;        // Extrai dados do body da requisição
   
   // Cria novo produto com ID auto-incrementado
   const novoProduto = {
     id: produtos.length ? produtos[produtos.length - 1].id + 1 : 1,  // ID = último ID + 1, ou 1 se for o primeiro
     nome,
-    preco: parseFloat(preco),      // Converte string para número decimal
+    numero: parseFloat(numero),      // Converte string para número decimal
   };
   
   produtos.push(novoProduto);      // Adiciona ao array
@@ -66,7 +66,7 @@ app.post('/api/produtos', (req, res) => {
 });
 
 // PUT /api/produtos/:id - Atualizar produto existente
-app.put('/api/produtos/:id', (req, res) => {
+app.put('/api/card/:id', (req, res) => {
   const produtos = lerDaBD();                                    // Carrega todos os produtos
   const index = produtos.findIndex(p => p.id === parseInt(req.params.id)); // Encontra índice do produto
   if (index === -1) return res.status(404).json({ erro: 'Produto não encontrado' }); // Se não encontrar, erro 404
@@ -79,7 +79,7 @@ app.put('/api/produtos/:id', (req, res) => {
 });
 
 // DELETE /api/produtos/:id - Eliminar produto
-app.delete('/api/produtos/:id', (req, res) => {
+app.delete('/api/card/:id', (req, res) => {
   let produtos = lerDaBD();                                      // Carrega todos os produtos
   const index = produtos.findIndex(p => p.id === parseInt(req.params.id)); // Encontra índice do produto
   if (index === -1) return res.status(404).json({ erro: 'Produto não encontrado' }); // Se não encontrar, erro 404

@@ -1,18 +1,17 @@
-// Carregar todos os produtos
-export async function carregarProdutosAPI() {
+export async function carregarAPI() {
   try {
-    const response = await fetch('/api/produtos')
+    const response = await fetch('/api/cards')
     
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao carregar produtos')
+      throw new Error('Erro ao carregar cartões')
     }
     
     const data = await response.json()
     return data
 
   } catch (error) {
-    console.error('Erro ao carregar produtos:', error)
+    console.error('Erro ao carregar cartões:', error)
     throw error
   }
 }
@@ -20,43 +19,43 @@ export async function carregarProdutosAPI() {
 // Carregar produto por ID
 export async function carregarProdutoPorIdAPI(id) {
   try {
-    const response = await fetch(`/api/produtos/${id}`)
+    const response = await fetch(`/api/card/${id}`)
     
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao carregar produto')
+      throw new Error('Erro ao carregar')
     }
     
     const data = await response.json()
     return data
 
   } catch (error) {
-    console.error('Erro ao carregar produto:', error)
+    console.error('Erro ao carregar:', error)
     throw error
   }
 }
 
 // Adicionar novo produto
-export async function adicionarProdutoAPI(dadosProduto) {
+export async function adicionarAPI(dados) {
   try {
-    const response = await fetch('/api/produtos', {
+    const response = await fetch('/api/cards', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(dadosProduto)
+      body: JSON.stringify(dados)
     })
 
     if (!response.ok) {
       console.error('Erro na resposta:', response.status, response.statusText)
-      throw new Error('Erro ao adicionar produto')
+      throw new Error('Erro ao adicionar')
     }
     
     const resultado = await response.json()
     return resultado
 
   } catch (error) {
-    console.error('Erro ao adicionar produto:', error)
+    console.error('Erro ao adicionar:', error)
     throw error
   }
 }

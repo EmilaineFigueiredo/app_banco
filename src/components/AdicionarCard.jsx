@@ -1,20 +1,11 @@
-import { useState, useEffect } from 'react'
-import { atualizarProdutoAPI } from '@/services/api'
+import { useState } from 'react'
+import { adicionarAPI } from '@/services/api'
 
-export default function EditarProduto({ isOpen, onClose, onSuccess, produto }) {
+export default function AdicionarProduto({ isOpen, onClose, onSuccess }) {
   const [formData, setFormData] = useState({
     nome: '',
     preco: ''
   })
-
-  useEffect(() => {
-    if (produto) {
-      setFormData({
-        nome: produto.nome || '',
-        preco: produto.preco?.toString() || ''
-      })
-    }
-  }, [produto])
 
   function handleChange(e) {
     setFormData({
@@ -27,12 +18,13 @@ export default function EditarProduto({ isOpen, onClose, onSuccess, produto }) {
     e.preventDefault()
 
     try {
-      await atualizarProdutoAPI(produto.id, formData)
-      alert('Produto atualizado com sucesso!')
+      await adicionarProdutoAPI(formData)
+      alert('Produto adicionado com sucesso!')
+      setFormData({ nome: '', preco: '' })
       onSuccess()
       onClose()
     } catch (error) {
-      alert('Erro ao atualizar produto')
+      alert('Erro ao adicionar produto')
     }
   }
 
@@ -41,13 +33,13 @@ export default function EditarProduto({ isOpen, onClose, onSuccess, produto }) {
     onClose()
   }
 
-  if (!isOpen || !produto) return null
+  if (!isOpen) return null
 
   return (
     <div className="fixed inset-0 bg-white bg-opacity-30 backdrop-blur-sm flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">✏️ Editar Produto</h2>
+          <h2 className="text-2xl font-bold text-gray-900">➕ Adicionar Produto</h2>
           <button onClick={handleClose} className="text-gray-400 hover:text-gray-600 text-2xl">
             ✕
           </button>
@@ -69,8 +61,8 @@ export default function EditarProduto({ isOpen, onClose, onSuccess, produto }) {
           </div>
 
           <div className="flex space-x-3 pt-4">
-            <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex-1">
-              Atualizar
+            <button type="submit" className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex-1">
+              Adicionar
             </button>
             
             <button type="button" onClick={handleClose} className="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 flex-1">
