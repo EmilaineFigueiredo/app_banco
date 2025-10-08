@@ -17,7 +17,7 @@ export async function carregarAPI() {
 }
 
 // Carregar produto por ID
-export async function carregarProdutoPorIdAPI(id) {
+export async function carregarPorIdAPI(id) {
   try {
     const response = await fetch(`/api/card/${id}`)
     
@@ -61,14 +61,14 @@ export async function adicionarAPI(dados) {
 }
 
 // Atualizar produto existente
-export async function atualizarProdutoAPI(id, dadosProduto) {
+export async function atualizarAPI(id, dados) {
   try {
-    const response = await fetch(`/api/produtos/${id}`, {
+    const response = await fetch(`/api/card/${id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(dadosProduto)
+      body: JSON.stringify(dados)
     })
 
     if (!response.ok) {
@@ -86,9 +86,9 @@ export async function atualizarProdutoAPI(id, dadosProduto) {
 }
 
 // Eliminar produto
-export async function eliminarProdutoAPI(id) {
+export async function eliminarAPI(id) {
   try {
-    const response = await fetch(`/api/produtos/${id}`, { 
+    const response = await fetch(`/api/card/${id}`, { 
       method: 'DELETE' 
     })
     

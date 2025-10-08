@@ -40,8 +40,6 @@ export default function Produtos() {
   }
 
   function handleAddCartao(novoCartao) {
-    // Se você quiser fazer via API ou apenas localmente:
-    // Aqui apenas adiciona localmente. Se for API, chame sua rota de criação antes.
     setCartoes(prev => [...prev, novoCartao])
   }
 
@@ -61,27 +59,32 @@ export default function Produtos() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {cartoes.map((cartao) => (
-          <div
-            key={cartao.id}
-            className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow relative"
-          >
-            <h2 className="text-xl font-bold text-gray-800 mb-2">{cartao.nome}</h2>
-            <p className="text-gray-600 mb-4">Número: {cartao.numero}</p>
+        {cartoes.map((cartao, index) => {
+          const bgColors = ['bg-purple-600', 'bg-blue-600', 'bg-orange-500', 'bg-teal-500']
+          const bgColor = bgColors[index % bgColors.length]
 
-            <div className="flex justify-between text-sm">
-              <Link href={`/cartao/${cartao.id}`} className="text-blue-600 hover:underline">
-                Ver
-              </Link>
-              <button onClick={() => handleEditCartao(cartao)} className="text-yellow-600 hover:underline">
-                Editar
-              </button>
-              <button onClick={() => eliminarCartao(cartao.id)} className="text-red-600 hover:underline">
-                Eliminar
-              </button>
+          return (
+            <div
+              key={cartao.id}
+              className={`${bgColor} rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow relative`}
+            >
+              <h2 className="text-1xl font-bold text-white mb-2">{cartao.nome}</h2>
+              <p className="text-white mb-4">Número: {cartao.numero}</p>
+
+              <div className="flex justify-between text-sm">
+                <Link href={`/card/${cartao.id}`} className="text-white hover:text-blue-300">
+                  Ver
+                </Link>
+                <button onClick={() => handleEditCartao(cartao)} className="text-white hover:text-yellow-300">
+                  Editar
+                </button>
+                <button onClick={() => eliminarCartao(cartao.id)} className="text-white hover:text-red-400">
+                  Eliminar
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
 
         {/* Cartão “+” para adicionar */}
         <button
@@ -92,7 +95,6 @@ export default function Produtos() {
           <span className="text-4xl">+</span>
         </button>
       </div>
-
       {/* Modais */}
       <AdicionarCard
         isOpen={showAddModal}

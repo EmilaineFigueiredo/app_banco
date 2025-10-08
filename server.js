@@ -24,12 +24,12 @@ const DB_FILE = './db.json';
 function lerDaBD() {
   if (!fs.existsSync(DB_FILE)) return [];                    // Se ficheiro não existe, retorna array vazio
   const data = JSON.parse(fs.readFileSync(DB_FILE, 'utf-8')); // Lê e converte JSON para objeto
-  return data.produtos || [];                                 // Retorna array de produtos ou array vazio
+  return data.cards|| [];                                 // Retorna array de produtos ou array vazio
 }
 
 // Função para guardar produtos no ficheiro JSON
-function guardarNaBD(produtos) {
-  const data = { produtos };                                   // Cria objeto com array de produtos
+function guardarNaBD(cards) {
+  const data = { cards };                                   // Cria objeto com array de produtos
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));   // Escreve no ficheiro com formatação (2 espaços)
 }
 

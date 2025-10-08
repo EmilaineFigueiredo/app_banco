@@ -6,8 +6,8 @@ export default function Navbar() {
   const isActive = (path) => router.pathname === path;
 
   return (
-    <nav className="bg-slate-900 text-white p-4 flex justify-between items-center">
-      <Link href="/" className="text-2xl font-bold text-white-400">Seu Banco</Link>
+    <nav className="bg-yellow-300 text-white p-2 flex justify-between items-center">
+      <Link href="/" className="text-2xl font-semibold text-purple-700">Seu Banco</Link>
     </nav>
   );
 }
